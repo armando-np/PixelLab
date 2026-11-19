@@ -42,3 +42,7 @@ Copy the contents of this folder into your local GitHub repository, then use Git
 - Added WLED Mexico landing page, WLED controller hub, comparison guides (WS2815 vs WS2812B, SK6812 vs WS2812B, 5V vs 12V), and LED/WLED installation CDMX service page.
 - Added internal links and sitemap entries for the new pages.
 - Added SEO link cards to the homepage.
+
+
+## SEO v18
+New focused pages target product, technical, application and local-intent searches without adding large content blocks to the homepage. Sitemap updated.
