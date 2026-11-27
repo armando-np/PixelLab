@@ -1,3 +1,5 @@
+LumiCore navigation consolidation: simplified primary navigation, mobile menu, and grouped content paths.
+
 # LumiCore v19
 
 Update focused on the LED strip selection guide.
