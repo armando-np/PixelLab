@@ -11,10 +11,16 @@ Update focused on the LED strip selection guide.
 ## Website
 https://lumicore.fyi
 
-## Analytics: Production only
 
-`src/analytics.js` loads Cloudflare Web Analytics only when the hostname is `lumicore.fyi` or `www.lumicore.fyi`. Preview (`workers.dev` / `pages.dev`) and localhost do not load the analytics beacon.
+## SEO Hub
+- Hub: /guias-led/
+- Guides: /guias-led/tiras-led/, /guias-led/tipos-de-tiras-led/, /guias-led/led-5v-vs-12v-vs-24v/, /guias-led/controlador-tira-led/, /guias-led/iluminacion-led-inteligente/, /guias-led/tiras-led-exterior/, /guias-led/iluminacion-led-exterior/, /guias-led/como-calcular-fuente-tira-led/, /guias-led/cuanto-consume-tira-led/, /guias-led/que-es-wled/
+- Calculators: /calculadoras-led/ and four calculator pages
+- Controller landing: /controladores-led/
 
-For Cloudflare Web Analytics, configure the site with **Enable with JS Snippet installation** rather than automatic injection, then replace `REPLACE_WITH_CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN` in `src/analytics.js` with the Site Token from **Web Analytics > Manage site**.
 
-Do not use Cloudflare's automatic Pages injection if the goal is zero analytics code on Preview deployments; the manual production-only loader must be the only beacon source.
+## SEO Hub
+- Hub: /guias-led/
+- Guides: /guias-led/tiras-led/, /guias-led/tipos-de-tiras-led/, /guias-led/led-5v-vs-12v-vs-24v/, /guias-led/controlador-tira-led/, /guias-led/iluminacion-led-inteligente/, /guias-led/tiras-led-exterior/, /guias-led/iluminacion-led-exterior/, /guias-led/como-calcular-fuente-tira-led/, /guias-led/cuanto-consume-tira-led/, /guias-led/que-es-wled/
+- Calculators: /calculadoras-led/ and four calculator pages
+- Controller landing: /controladores-led/
