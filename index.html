@@ -8,6 +8,23 @@
 ]
 }</script><style>.real-photo-comparison{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.comparison-card.real-photo{overflow:hidden;padding:0;display:flex;flex-direction:column}.comparison-card.real-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.comparison-card.real-photo figcaption{padding:12px 14px 14px;color:#a9bfd4;font-weight:700}.comparison-card.real-photo{margin:0}@media(max-width:760px){.real-photo-comparison{grid-template-columns:1fr}}</style>
 <style> .guide-color-note{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)} .guide-color-note h3{margin:.35rem 0 .55rem}.guide-color-note p{max-width:820px;color:#c8d8e8}.guide-color-note a{color:#a8ddff;text-decoration:none} </style>
+<style id="premium-mobile-v26">
+@media (max-width:760px){
+html{scroll-behavior:smooth}.site-header{transition:background .35s ease,backdrop-filter .35s ease,box-shadow .35s ease}.site-header.is-scrolled{box-shadow:0 10px 34px rgba(0,0,0,.22);backdrop-filter:blur(18px)}
+#mainNav{transform-origin:top right;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px) scale(.98);transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
+#mainNav.mobile-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+#mainNav a{transition:transform .2s ease,background .2s ease,color .2s ease}.#mainNav a:active{transform:scale(.98)}
+.menu-toggle{transition:transform .22s ease,background .22s ease,border-color .22s ease}.menu-toggle[aria-expanded=true]{transform:rotate(90deg)}
+.philosophy-gallery{display:flex;overflow-x:auto;gap:12px;padding-bottom:8px;scroll-snap-type:x mandatory;scrollbar-width:none}.philosophy-gallery::-webkit-scrollbar{display:none}.philosophy-gallery img{min-width:82vw;max-width:82vw;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center;border-radius:18px}
+.selector-grid{grid-template-columns:1fr;gap:10px}.selector-choice{position:relative;overflow:hidden}.selector-choice::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 10%,rgba(255,255,255,.07) 45%,transparent 75%);transform:translateX(-120%);transition:transform .45s ease;pointer-events:none}.selector-choice.is-selected::after{transform:translateX(120%)}.selector-choice.is-selected{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.selector-recommendation{position:sticky;bottom:10px;z-index:2;backdrop-filter:blur(14px)}
+.project-photo-grid{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.project-photo-grid::-webkit-scrollbar{display:none}.project-photo-grid article{min-width:84vw;scroll-snap-align:center}
+.project-card,.product-card,.kit-card,.seo-link-card,.why-card,.tool-card,.btn{transition:transform .22s ease,box-shadow .22s ease,background .22s ease}.project-card:active,.product-card:active,.kit-card:active,.seo-link-card:active,.why-card:active,.tool-card:active{transform:translateY(-2px)}.btn:active{transform:translateY(1px) scale(.99)}
+.builder-result{transition:opacity .18s ease,transform .24s ease}.builder-result.v26-updated{animation:result-pop .34s ease both}@keyframes result-pop{0%{opacity:.65;transform:translateY(6px) scale(.992)}100%{opacity:1;transform:translateY(0) scale(1)}}
+button,select,input{touch-action:manipulation}
+}
+@media (prefers-reduced-motion:reduce){#mainNav,#mainNav a,.menu-toggle,.philosophy-gallery,.project-photo-grid,.selector-choice,.builder-result,.btn,.product-card,.kit-card,.seo-link-card,.why-card,.tool-card,.project-card{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <header class="site-header"><div class="container nav"><a class="brand" href="#top"><img class="brand-mark-image" src="assets/brand/favicon-512.png" alt="LumiCore"><span>LumiCore</span></a><nav id="mainNav" aria-label="Navegación principal"><a href="#tienda">Tienda</a><a href="#soluciones">Soluciones</a><a href="#aprende">Aprende</a><a href="#proyectos">Proyectos</a><a href="#filosofia">Filosofía</a></nav><div class="nav-actions"><a class="nav-configure" href="#configurador">Configura</a><button class="ghost" id="searchBtn">Buscar</button><button class="cart" id="cartBtn">Carrito <span id="cartCount">0</span></button><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">☰</button></div></div></header>
@@ -177,6 +194,14 @@
   }
   const onScroll=()=>{if(header)header.classList.toggle('is-scrolled',window.scrollY>12);};
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+<script id="premium-mobile-v26-js">
+(function(){
+const selector=document.getElementById('stripRecommendation'),choices=[...document.querySelectorAll('.selector-choice')],select=document.getElementById('stripSelect'),result=document.getElementById('builderResult');
+const profiles={effects:{label:'WS2812B',text:'RGB direccionable para efectos y movimiento en proyectos compactos.'},white:{label:'SK6812 RGBW',text:'Color direccionable + blanco dedicado para ambientes y luz blanca.'},longrun:{label:'WS2815 12V',text:'12V con línea de respaldo para recorridos más largos.'},unsure:{label:'Selección manual',text:'Puedes elegir la tira manualmente según tu instalación.'}};
+choices.forEach(btn=>btn.addEventListener('click',function(){const key=this.dataset.profile;choices.forEach(x=>x.classList.toggle('is-selected',x===this));if(selector&&profiles[key]){selector.innerHTML='<span class="eyebrow">Selección rápida</span><strong>'+profiles[key].label+'</strong><span>'+profiles[key].text+'</span>';selector.classList.remove('v26-updated');void selector.offsetWidth;selector.classList.add('v26-updated')}if(select&&key!=='unsure'){const target=profiles[key].label.toLowerCase();const option=[...select.options].find(o=>o.textContent.toLowerCase().includes(target));if(option){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}))}}}));
+if(result){new MutationObserver(()=>{result.classList.remove('v26-updated');void result.offsetWidth;result.classList.add('v26-updated')}).observe(result,{childList:true,subtree:true,characterData:true})}
 })();
 </script>
 </body></html>
