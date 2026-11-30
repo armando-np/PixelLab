@@ -13,9 +13,9 @@
 html{scroll-behavior:smooth}.site-header{transition:background .35s ease,backdrop-filter .35s ease,box-shadow .35s ease}.site-header.is-scrolled{box-shadow:0 10px 34px rgba(0,0,0,.22);backdrop-filter:blur(18px)}
 #mainNav{transform-origin:top right;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px) scale(.98);transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
 #mainNav.mobile-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
-#mainNav a{transition:transform .2s ease,background .2s ease,color .2s ease}.#mainNav a:active{transform:scale(.98)}
+#mainNav a{transition:transform .2s ease,background .2s ease,color .2s ease}#mainNav a:active{transform:scale(.98)}
 .menu-toggle{transition:transform .22s ease,background .22s ease,border-color .22s ease}.menu-toggle[aria-expanded=true]{transform:rotate(90deg)}
-.philosophy-gallery{display:flex;overflow-x:auto;gap:12px;padding-bottom:8px;scroll-snap-type:x mandatory;scrollbar-width:none}.philosophy-gallery::-webkit-scrollbar{display:none}.philosophy-gallery img{min-width:82vw;max-width:82vw;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center;border-radius:18px}
+.philosophy-gallery{display:grid;gap:12px}.philosophy-real-row{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;scrollbar-width:none}.philosophy-real-row::-webkit-scrollbar{display:none}.philosophy-real-photo{min-width:78vw;scroll-snap-align:center}.philosophy-real-photo img{aspect-ratio:4/3;object-fit:cover}
 .selector-grid{grid-template-columns:1fr;gap:10px}.selector-choice{position:relative;overflow:hidden}.selector-choice::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 10%,rgba(255,255,255,.07) 45%,transparent 75%);transform:translateX(-120%);transition:transform .45s ease;pointer-events:none}.selector-choice.is-selected::after{transform:translateX(120%)}.selector-choice.is-selected{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.22)}
 .selector-recommendation{position:sticky;bottom:10px;z-index:2;backdrop-filter:blur(14px)}
 .project-photo-grid{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.project-photo-grid::-webkit-scrollbar{display:none}.project-photo-grid article{min-width:84vw;scroll-snap-align:center}
@@ -162,7 +162,7 @@ button,select,input{touch-action:manipulation}
 <script src="data/products.js"></script><script src="src/app.js"></script><script>
 (function(){
   const toggle=document.getElementById('menuToggle');
-  const nav=document.querySelector('.nav');
+  const nav=document.getElementById('mainNav');
   const links=document.querySelectorAll('#mainNav a');
   if(!toggle||!nav)return;
   toggle.addEventListener('click',function(){
