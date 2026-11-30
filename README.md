@@ -1,28 +1,22 @@
-LumiCore navigation consolidation: simplified primary navigation, mobile menu, and grouped content paths.
+# LumiCore v24
 
-# LumiCore v19
+Actualización de experiencia interactiva sobre la base de la navegación simplificada y el Hub SEO existente.
 
-Update focused on the LED strip selection guide.
+## Interactividad añadida
+- Selector rápido de tira LED dentro del Project Builder.
+- Recomendación de WS2812B, SK6812 RGBW o WS2815 12V según objetivo.
+- Filtros de proyectos por Residencial, A medida y Audio Reactive.
+- Lightbox para ampliar fotografías reales de proyectos.
+- Resultados visuales en las calculadoras mediante barras de uso/riesgo.
+- Recomendación de fuentes compatibles desde la calculadora de potencia.
+- Comparador de tiras con acceso directo a las fichas de producto.
 
-## Added
-- COB strip reference image for visual comparison.
-- SMD strip reference image for visual comparison.
-- Responsive side-by-side comparison on desktop and stacked layout on mobile.
-- Optimized WebP guide images.
+## Conservado
+- Navegación principal simplificada.
+- Hub SEO y sus URLs.
+- Productos, kits, carrito, configurador y herramientas existentes.
+- Filosofía LumiCore y galerías.
+- SEO técnico, sitemap y robots.
 
 ## Website
 https://lumicore.fyi
-
-
-## SEO Hub
-- Hub: /guias-led/
-- Guides: /guias-led/tiras-led/, /guias-led/tipos-de-tiras-led/, /guias-led/led-5v-vs-12v-vs-24v/, /guias-led/controlador-tira-led/, /guias-led/iluminacion-led-inteligente/, /guias-led/tiras-led-exterior/, /guias-led/iluminacion-led-exterior/, /guias-led/como-calcular-fuente-tira-led/, /guias-led/cuanto-consume-tira-led/, /guias-led/que-es-wled/
-- Calculators: /calculadoras-led/ and four calculator pages
-- Controller landing: /controladores-led/
-
-
-## SEO Hub
-- Hub: /guias-led/
-- Guides: /guias-led/tiras-led/, /guias-led/tipos-de-tiras-led/, /guias-led/led-5v-vs-12v-vs-24v/, /guias-led/controlador-tira-led/, /guias-led/iluminacion-led-inteligente/, /guias-led/tiras-led-exterior/, /guias-led/iluminacion-led-exterior/, /guias-led/como-calcular-fuente-tira-led/, /guias-led/cuanto-consume-tira-led/, /guias-led/que-es-wled/
-- Calculators: /calculadoras-led/ and four calculator pages
-- Controller landing: /controladores-led/
